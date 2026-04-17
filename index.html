@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Canteen Management System — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <div class="logo-img-wrap">
+      <!-- Logo SVG inline representation from the uploaded image colors -->
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Canteen stall body -->
+        <rect x="8" y="22" width="28" height="13" rx="2" fill="#FAD6A5" stroke="#1a1a1a" stroke-width="1.5"/>
+        <!-- Counter -->
+        <rect x="6" y="33" width="32" height="4" rx="2" fill="#F59E0B" stroke="#1a1a1a" stroke-width="1.5"/>
+        <!-- Poles -->
+        <rect x="10" y="17" width="2.5" height="6" rx="1" fill="#1a1a1a"/>
+        <rect x="31.5" y="17" width="2.5" height="6" rx="1" fill="#1a1a1a"/>
+        <!-- Awning segments -->
+        <path d="M7 17 Q22 10 37 17 Z" fill="#E74C3C" stroke="#1a1a1a" stroke-width="1"/>
+        <path d="M9 17 Q14 12 19 17" fill="#F59E0B" stroke="none"/>
+        <path d="M13 17 Q18 11 23 17" fill="#27AE60" stroke="none"/>
+        <path d="M17 17 Q22 10.5 27 17" fill="#3498DB" stroke="none"/>
+        <path d="M21 17 Q26 11 31 17" fill="#F1C40F" stroke="none"/>
+        <path d="M25 17 Q30 12 35 17" fill="#E74C3C" stroke="none"/>
+        <!-- Bowl on counter -->
+        <ellipse cx="29" cy="30" rx="4" ry="2.5" fill="#F59E0B" stroke="#1a1a1a" stroke-width="1"/>
+        <!-- Server silhouette -->
+        <circle cx="17" cy="25" r="3" fill="#8D6E63" stroke="#1a1a1a" stroke-width="1"/>
+        <rect x="14" y="27" width="6" height="5" rx="1" fill="#5D4037" stroke="#1a1a1a" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-main">Canteen</span>
+      <span class="logo-sub">Management System</span>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#hero" class="nav-link active">Dashboard</a></li>
+    <li><a href="#menu-section" class="nav-link">Menu</a></li>
+    <li><a href="#available-now" class="nav-link">Live Stock</a></li>
+    <li><a href="#prebook" class="nav-link">Pre-Booking</a></li>
+    <li><a href="#admin-panel" class="nav-link">Orders</a></li>
+    <li><a href="#demand-section" class="nav-link">Analytics</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="admin-badge">
+      <span class="admin-dot"></span>
+      Admin Panel
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hero" onclick="closeMobileNav()">Dashboard</a>
+  <a href="#menu-section" onclick="closeMobileNav()">Menu</a>
+  <a href="#available-now" onclick="closeMobileNav()">Live Stock</a>
+  <a href="#prebook" onclick="closeMobileNav()">Pre-Booking</a>
+  <a href="#admin-panel" onclick="closeMobileNav()">Orders</a>
+  <a href="#demand-section" onclick="closeMobileNav()">Analytics</a>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-logo-big">
+      <svg width="100" height="100" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="22" width="28" height="13" rx="2" fill="#FAD6A5" stroke="#1a1a1a" stroke-width="1.5"/>
+        <rect x="6" y="33" width="32" height="4" rx="2" fill="#F59E0B" stroke="#1a1a1a" stroke-width="1.5"/>
+        <rect x="10" y="17" width="2.5" height="6" rx="1" fill="#1a1a1a"/>
+        <rect x="31.5" y="17" width="2.5" height="6" rx="1" fill="#1a1a1a"/>
+        <path d="M7 17 Q22 10 37 17 Z" fill="#E74C3C" stroke="#1a1a1a" stroke-width="1"/>
+        <path d="M9 17 Q14 12 19 17" fill="#F59E0B" stroke="none"/>
+        <path d="M13 17 Q18 11 23 17" fill="#27AE60" stroke="none"/>
+        <path d="M17 17 Q22 10.5 27 17" fill="#3498DB" stroke="none"/>
+        <path d="M21 17 Q26 11 31 17" fill="#F1C40F" stroke="none"/>
+        <path d="M25 17 Q30 12 35 17" fill="#E74C3C" stroke="none"/>
+        <ellipse cx="29" cy="30" rx="4" ry="2.5" fill="#F59E0B" stroke="#1a1a1a" stroke-width="1"/>
+        <circle cx="17" cy="25" r="3" fill="#8D6E63" stroke="#1a1a1a" stroke-width="1"/>
+        <rect x="14" y="27" width="6" height="5" rx="1" fill="#5D4037" stroke="#1a1a1a" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="hero-badge-pill">🔴 Live Admin Control</div>
+    <h1 class="hero-title">Canteen Management<br><span class="title-accent">System</span></h1>
+    <p class="hero-tagline">Smart Food Control & Live Inventory</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo('menu-section')">
+        <span>🍽️</span> Manage Menu
+      </button>
+      <button class="btn-outline" onclick="scrollTo('admin-panel')">
+        <span>📋</span> View Orders
+      </button>
+    </div>
+    <div class="hero-stats-row">
+      <div class="hero-stat">
+        <div class="hs-val" id="statInStock">0</div>
+        <div class="hs-label">Items In Stock</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hs-val" id="statOutStock">0</div>
+        <div class="hs-label">Out of Stock</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hs-val" id="statPrebooks">0</div>
+        <div class="hs-label">Pre-Bookings</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hs-val">20</div>
+        <div class="hs-label">Total Items</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOD MENU SECTION
+============================================================ -->
+<section class="section" id="menu-section">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">🍽️ Full Menu Catalogue</div>
+      <h2 class="section-title">All Food Items</h2>
+      <p class="section-sub">Toggle stock status, filter by category, search items</p>
+    </div>
+  </div>
+
+  <!-- Search + Filters -->
+  <div class="menu-controls">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="menuSearch" placeholder="Search food items…" oninput="applyMenuFilters()"/>
+    </div>
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" onclick="setCat('All',this)">All</button>
+      <button class="cat-tab" onclick="setCat('Indian',this)">🍛 Indian</button>
+      <button class="cat-tab" onclick="setCat('Chinese',this)">🍜 Chinese</button>
+      <button class="cat-tab" onclick="setCat('Fast Food',this)">🍔 Fast Food</button>
+      <button class="cat-tab" onclick="setCat('Beverages',this)">🥤 Beverages</button>
+      <button class="cat-tab" onclick="setCat('Snacks',this)">🍟 Snacks</button>
+      <button class="cat-tab" onclick="setCat('Dinner',this)">🍱 Dinner</button>
+    </div>
+  </div>
+
+  <div class="food-slider" id="foodSlider"></div>
+</section>
+
+<!-- ============================================================
+     LIVE AVAILABLE NOW
+============================================================ -->
+<section class="section section-green" id="available-now">
+  <div class="section-header">
+    <div>
+      <div class="section-tag glow-tag">🟢 Live Inventory</div>
+      <h2 class="section-title">Available Right Now</h2>
+      <p class="section-sub">Items currently in stock — updated in real-time</p>
+    </div>
+    <div class="live-indicator">
+      <span class="live-dot"></span> LIVE
+    </div>
+  </div>
+  <div class="available-grid" id="availableGrid"></div>
+</section>
+
+<!-- ============================================================
+     OUT OF STOCK + PRE-BOOKING
+============================================================ -->
+<section class="section section-red" id="prebook">
+  <div class="section-header">
+    <div>
+      <div class="section-tag red-tag">🔴 Pre-Booking</div>
+      <h2 class="section-title">Pre-Book Items</h2>
+      <p class="section-sub">Out of stock items — reserve your slot in advance</p>
+    </div>
+  </div>
+  <div class="prebook-grid" id="prebookGrid"></div>
+</section>
+
+<!-- ============================================================
+     ADMIN PRE-BOOKING PANEL
+============================================================ -->
+<section class="section section-dark" id="admin-panel">
+  <div class="section-header">
+    <div>
+      <div class="section-tag yellow-tag">📋 Admin Control</div>
+      <h2 class="section-title">Pre-Booked Orders Dashboard</h2>
+      <p class="section-sub">Manage all incoming pre-bookings</p>
+    </div>
+    <div class="orders-count-badge" id="ordersCountBadge">0 Orders</div>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table" id="adminTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Customer</th>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Time Slot</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="adminTableBody">
+        <!-- populated by JS -->
+      </tbody>
+    </table>
+    <div class="table-empty" id="tableEmpty" style="display:none">
+      <div style="font-size:48px;margin-bottom:12px">📋</div>
+      <p>No pre-bookings yet. They'll appear here when customers pre-book items.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DEMAND SECTIONS
+============================================================ -->
+<section class="section" id="demand-section">
+  <div class="section-header">
+    <div>
+      <div class="section-tag">📊 Analytics</div>
+      <h2 class="section-title">Demand Intelligence</h2>
+      <p class="section-sub">AI-powered insights on ordering patterns</p>
+    </div>
+  </div>
+
+  <div class="demand-grid">
+    <div class="demand-panel">
+      <div class="dp-header dp-hot-header">
+        <span class="dp-icon">🔥</span>
+        <div>
+          <div class="dp-title">Most Demanding Food</div>
+          <div class="dp-sub">Top 5 by orders today</div>
+        </div>
+      </div>
+      <div id="hotList"></div>
+    </div>
+    <div class="demand-panel">
+      <div class="dp-header dp-cold-header">
+        <span class="dp-icon">📉</span>
+        <div>
+          <div class="dp-title">Low Demand Food</div>
+          <div class="dp-sub">Items needing promotion</div>
+        </div>
+      </div>
+      <div id="coldList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WASTE DASHBOARD
+============================================================ -->
+<section class="section section-dark" id="waste-section">
+  <div class="section-header">
+    <div>
+      <div class="section-tag red-tag">🌍 Sustainability</div>
+      <h2 class="section-title">Food Wastage in Gurgaon</h2>
+      <p class="section-sub">Daily food wastage analytics — city-wide monitoring</p>
+    </div>
+  </div>
+
+  <div class="waste-grid">
+    <div class="waste-main-card">
+      <div class="waste-alert-label">⚠️ Daily Waste Alert</div>
+      <div class="waste-city-text">Total food wasted in Gurgaon today</div>
+      <div class="waste-number-wrap">
+        <span class="waste-num" id="wasteCounter">0</span>
+        <span class="waste-unit-label">kg</span>
+      </div>
+      <div class="waste-progress-track">
+        <div class="waste-progress-fill" id="wasteBar"></div>
+      </div>
+      <div class="waste-caption-text">72% above sustainable threshold</div>
+      <div class="waste-ai-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        AI prediction can reduce waste by 40%
+      </div>
+    </div>
+
+    <div class="waste-stats-col">
+      <div class="waste-stat-card">
+        <span class="wsc-icon">♻️</span>
+        <div>
+          <div class="wsc-val" style="color:#27AE60">480 kg</div>
+          <div class="wsc-label">Recycled / Composted this week</div>
+        </div>
+      </div>
+      <div class="waste-stat-card">
+        <span class="wsc-icon">💸</span>
+        <div>
+          <div class="wsc-val" style="color:#F59E0B">₹2.4L</div>
+          <div class="wsc-label">Estimated financial loss from wastage</div>
+        </div>
+      </div>
+      <div class="waste-stat-card">
+        <span class="wsc-icon">🤖</span>
+        <div>
+          <div class="wsc-val" style="color:#3498DB">38%</div>
+          <div class="wsc-label">Waste reduced via AI prediction</div>
+        </div>
+      </div>
+      <div class="waste-stat-card">
+        <span class="wsc-icon">🏆</span>
+        <div>
+          <div class="wsc-val" style="color:#E74C3C">12 Canteens</div>
+          <div class="wsc-label">Now on SmartCanteen network</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     QR CODE SECTION
+============================================================ -->
+<section class="section" id="qr-section">
+  <div class="qr-inner">
+    <div class="qr-text">
+      <div class="section-tag">📱 Mobile App</div>
+      <h2 class="section-title" style="margin-top:8px">Scan & Download<br>Our App</h2>
+      <p class="section-sub">Let customers order, track, and pay — right from their phones. No queues, no waiting.</p>
+      <div class="qr-features">
+        <div class="qr-feat">✅ Live Order Tracking</div>
+        <div class="qr-feat">✅ Digital Payments (UPI)</div>
+        <div class="qr-feat">✅ Queue-Free Pickup</div>
+        <div class="qr-feat">✅ AI Meal Suggestions</div>
+      </div>
+    </div>
+    <div class="qr-visual-wrap">
+      <div class="qr-frame">
+        <div class="qr-corner qr-tl"></div>
+        <div class="qr-corner qr-tr"></div>
+        <div class="qr-corner qr-bl"></div>
+        <div class="qr-corner qr-br"></div>
+        <div class="qr-scanline"></div>
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <!-- Top-left block -->
+          <rect x="5" y="5" width="35" height="35" rx="3" fill="#1a1a1a"/>
+          <rect x="10" y="10" width="25" height="25" rx="2" fill="#f5f5f0"/>
+          <rect x="15" y="15" width="15" height="15" rx="1" fill="#1a1a1a"/>
+          <!-- Top-right block -->
+          <rect x="80" y="5" width="35" height="35" rx="3" fill="#1a1a1a"/>
+          <rect x="85" y="10" width="25" height="25" rx="2" fill="#f5f5f0"/>
+          <rect x="90" y="15" width="15" height="15" rx="1" fill="#1a1a1a"/>
+          <!-- Bottom-left block -->
+          <rect x="5" y="80" width="35" height="35" rx="3" fill="#1a1a1a"/>
+          <rect x="10" y="85" width="25" height="25" rx="2" fill="#f5f5f0"/>
+          <rect x="15" y="90" width="15" height="15" rx="1" fill="#1a1a1a"/>
+          <!-- Data dots -->
+          <rect x="48" y="5" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="60" y="5" width="7" height="7" rx="1" fill="#E74C3C"/>
+          <rect x="48" y="17" width="7" height="7" rx="1" fill="#F59E0B"/>
+          <rect x="60" y="17" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="72" y="17" width="7" height="7" rx="1" fill="#27AE60"/>
+          <rect x="5" y="48" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="17" y="48" width="7" height="7" rx="1" fill="#E74C3C"/>
+          <rect x="48" y="48" width="7" height="7" rx="1" fill="#3498DB"/>
+          <rect x="60" y="48" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="72" y="48" width="7" height="7" rx="1" fill="#F59E0B"/>
+          <rect x="84" y="48" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="108" y="48" width="7" height="7" rx="1" fill="#27AE60"/>
+          <rect x="48" y="60" width="7" height="7" rx="1" fill="#E74C3C"/>
+          <rect x="60" y="60" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="84" y="60" width="7" height="7" rx="1" fill="#F59E0B"/>
+          <rect x="108" y="60" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="5" y="72" width="7" height="7" rx="1" fill="#3498DB"/>
+          <rect x="17" y="72" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="48" y="72" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="72" y="72" width="7" height="7" rx="1" fill="#E74C3C"/>
+          <rect x="48" y="84" width="7" height="7" rx="1" fill="#27AE60"/>
+          <rect x="60" y="84" width="7" height="7" rx="1" fill="#F59E0B"/>
+          <rect x="84" y="84" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="108" y="84" width="7" height="7" rx="1" fill="#3498DB"/>
+          <rect x="48" y="108" width="7" height="7" rx="1" fill="#1a1a1a"/>
+          <rect x="60" y="108" width="7" height="7" rx="1" fill="#E74C3C"/>
+          <rect x="84" y="108" width="7" height="7" rx="1" fill="#F59E0B"/>
+        </svg>
+      </div>
+      <div class="qr-url-text">smartcanteen.gurgaon.in</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+        <rect x="8" y="22" width="28" height="13" rx="2" fill="#FAD6A5" stroke="#1a1a1a" stroke-width="1.5"/>
+        <rect x="6" y="33" width="32" height="4" rx="2" fill="#F59E0B" stroke="#1a1a1a" stroke-width="1.5"/>
+        <rect x="10" y="17" width="2.5" height="6" rx="1" fill="#1a1a1a"/>
+        <rect x="31.5" y="17" width="2.5" height="6" rx="1" fill="#1a1a1a"/>
+        <path d="M7 17 Q22 10 37 17 Z" fill="#E74C3C" stroke="#1a1a1a" stroke-width="1"/>
+        <path d="M9 17 Q14 12 19 17" fill="#F59E0B" stroke="none"/>
+        <path d="M13 17 Q18 11 23 17" fill="#27AE60" stroke="none"/>
+        <path d="M17 17 Q22 10.5 27 17" fill="#3498DB" stroke="none"/>
+        <path d="M21 17 Q26 11 31 17" fill="#F1C40F" stroke="none"/>
+        <path d="M25 17 Q30 12 35 17" fill="#E74C3C" stroke="none"/>
+      </svg>
+      <span>Canteen <strong>Management System</strong></span>
+    </div>
+    <p class="footer-copy">© 2025 Canteen Management System — AI-powered food control for Gurgaon</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Pre-Book Modal -->
+<div class="modal-overlay" id="prebookModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon" id="modalEmoji">🍛</div>
+    <h3 class="modal-title" id="modalTitle">Pre-Book Item</h3>
+    <p class="modal-sub">Fill details to reserve this item</p>
+    <div class="modal-form">
+      <div class="form-group">
+        <label>Customer Name</label>
+        <input type="text" id="pbName" placeholder="Enter name…"/>
+      </div>
+      <div class="form-group">
+        <label>Quantity</label>
+        <input type="number" id="pbQty" min="1" max="10" value="1"/>
+      </div>
+      <div class="form-group">
+        <label>Time Slot</label>
+        <select id="pbTime">
+          <option>12:00 PM</option>
+          <option>1:00 PM</option>
+          <option>2:00 PM</option>
+          <option>6:00 PM</option>
+          <option>7:00 PM</option>
+          <option>8:00 PM</option>
+          <option>9:00 PM</option>
+        </select>
+      </div>
+      <button class="btn-primary modal-btn" onclick="confirmPrebook()">Confirm Pre-Booking ✓</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
